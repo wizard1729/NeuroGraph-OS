@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      NEUROGRAPH_JWT_SECRET: neurograph-compose-secret
+    depends_on:
+      - redis
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: ["gpu"]
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    command: ["python3", "-m", "celery", "-A", "backend.api.deps.celery_app", "worker", "--loglevel=INFO"]
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      NEUROGRAPH_JWT_SECRET: neurograph-compose-secret
+    depends_on:
+      - redis
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    environment:
+      VITE_API_BASE: http://backend:8000
+      VITE_WS_BASE: ws://backend:8000/stream
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+

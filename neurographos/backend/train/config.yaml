@@ -1,0 +1,10 @@
+epochs: 50
+learning_rate: 0.0001
+weight_decay: 0.00001
+patience: 15
+max_grad_norm: 1.0
+lambda_disorder: 1.0
+lambda_cognitive: 1.0
+lambda_reconstruction: 0.3
+device: "cuda"
+project: "neurograph-os"

@@ -1,0 +1,1 @@
+export { FCHeatmap } from "./FCHeatmap";

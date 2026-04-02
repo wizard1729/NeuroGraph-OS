@@ -1,0 +1,147 @@
+:root {
+  --bg: #07111f;
+  --bg-card: rgba(11, 27, 48, 0.88);
+  --accent: #5ed3c1;
+  --accent-strong: #ff8c61;
+  --text: #ecf4ff;
+  --muted: #9ab2ca;
+  --grid: rgba(94, 211, 193, 0.16);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(94, 211, 193, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255, 140, 97, 0.18), transparent 35%),
+    linear-gradient(160deg, #06101d, #0a1830 60%, #091d2e);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  padding: 2rem;
+  border-right: 1px solid var(--grid);
+  background: rgba(6, 13, 22, 0.72);
+  backdrop-filter: blur(22px);
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.sidebar a {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sidebar a.active {
+  background: linear-gradient(135deg, rgba(94, 211, 193, 0.22), rgba(255, 140, 97, 0.2));
+}
+
+.main-panel {
+  padding: 1.5rem;
+}
+
+.page-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hero-card,
+.panel-card {
+  border: 1px solid var(--grid);
+  border-radius: 24px;
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  padding: 1.25rem;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 1.25rem;
+}
+
+.three-column {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.upload-dropzone {
+  border: 1px dashed var(--grid);
+  border-radius: 18px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.upload-dropzone input,
+.control-row select,
+.control-row button,
+.control-row input[type="range"] {
+  width: 100%;
+}
+
+.control-row {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stat {
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.viewer-wrap {
+  min-height: 540px;
+}
+
+.live-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.alert-pill {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 140, 97, 0.18);
+}
+
+@media (max-width: 1080px) {
+  .app-shell,
+  .two-column,
+  .three-column,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
